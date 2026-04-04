@@ -1,0 +1,17 @@
+<p>register works!</p>
+<input type="text" [(ngModel)]="username" placeholder="Enter your username"/>
+<small *ngIf="registerForm.get('name')?.invalid && registerForm.get('name')?.touched">
+  Name is required and must be at least 3 characters long.
+</small>
+<br/><br/>
+<input type="email" [(ngModel)]="email" placeholder="Enter your email"/>
+<small *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+  Please enter a valid email address.
+</small>
+<br/><br/>
+<input type="password" [(ngModel)]="password" placeholder="Enter your password"/>
+<small *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+  Password is required and must be at least 6 characters long.
+</small>
+<br/><br/>
+<button (click)="register()">Register</button>
